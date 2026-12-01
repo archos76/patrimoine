@@ -712,7 +712,7 @@ details.dHist>summary span{color:var(--muted);font-weight:400;margin-left:6px}
 </div>
 <button class="tab tab-regl" data-page="reglages"><span class="ti"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.8"/><path d="M12 3v2.2M12 18.8V21M4.2 7.5l1.9 1.1M17.9 15.4l1.9 1.1M4.2 16.5l1.9-1.1M17.9 8.6l1.9-1.1"/></svg></span>Réglages</button>
 </div>
-<div id="appVersion" style="margin-top:auto;font-size:10px;color:var(--muted);text-align:center;padding:8px 0 2px;letter-spacing:.03em">version du 01/12 09h43</div>
+<div id="appVersion" style="margin-top:auto;font-size:10px;color:var(--muted);text-align:center;padding:8px 0 2px;letter-spacing:.03em">version du 01/12 09h49</div>
 </aside>
 <div class="side-ov" id="sideOv" onclick="toggleSide()"></div>
 <div class="shell">
@@ -7845,7 +7845,7 @@ function opQ(v){return String(Math.round(nb(v)*1e6)/1e6).replace('.',',')}
    on rejoue achats, ventes et dividendes ; une vente garde la part des dividendes qui revient aux titres restants,
    une vente de tout remet à zéro. On garde le plus grand de ce calcul et de ce qui a été noté sur la ligne. */
 function ytDeL(c){try{return (typeof YM!=='undefined'&&YM[c])||c}catch(e){return c}}
-function pkDeLigne(l){let r=null;try{PKS().forEach(pk=>{const p=S.pf[pk];if(!r&&p&&(p.l||[]).indexOf(l)>=0)r=pk;});}catch(e){}return r}
+function pkDeLigne(l){let r=null;try{PKS().forEach(pk=>{const p=S.pf[pk];if(!r&&p&&(p.l||[]).some(x=>x===l||(l.id!=null&&String(x.id)===String(l.id))))r=pk;});}catch(e){}return r}
 function dvrJournal(l,pk){pk=pk||pkDeLigne(l);if(!pk||!l||!l.c)return 0;
   const K=String(ytDeL(l.c)).toUpperCase(),ops=(S.ops||[]).filter(o=>o.pk===pk&&(o.c===l.c||String(ytDeL(o.c)).toUpperCase()===K||(o.yt&&String(o.yt).toUpperCase()===K))).slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.t==='a'?-1:b.t==='a'?1:0));
   if(!ops.some(o=>o.t==='d'))return 0;
